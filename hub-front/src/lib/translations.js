@@ -27,27 +27,27 @@ export const translations = {
       
       section2: {
         left: ['홈페이지를', '만들었네요,', '개발자인가요?'],
-        right: ['그럼요.', '놀라운 가치를', '누구보다 빠르게', '만들어내고 있어요', '모두 AI 덕분이죠']
+        right: ['그럼요.', '불가능하던 아이디어를 오늘 가능하게 하고,', '작은 상상력을 의미있는 변화로 만들고 있어요']
       },
       
       section3: {
-        question: '무엇을 할 수 있나요?',
-        answer: ['개인의 능력 범위에', '한계를 정할 수 없죠', 'AI 시대잖아요']
+        question: '무엇을 하고 있나요?',
+        answer: ['누구나 세상을 바꿀 수 있도록', '칩, 클라우드, 모델, 어플리케이션을 잇는', '토대를 구축하고 있어요']
       },
       
       projects: {
         title: 'Projects',
         items: [
           {
-            title: 'CloudiA Kubernetes',
+            title: 'Cloud:iA Kubernetes',
             subtitle: 'Infrastructure',
-            description: '프라이빗 클라우드 솔루션 CloudiA의 쿠버네티스 서비스 아키텍처 설계 및 에이전트 개발',
-            icon: '☸️'
+            description: '프라이빗 클라우드 솔루션 Cloud:iA의 쿠버네티스 서비스 아키텍처 설계 및 제어 에이전트 개발',
+            icon: '🐋'
           },
           {
-            title: 'CloudiA AlphaFold',
-            subtitle: 'AI Service',
-            description: 'DeepMind의 단백질 구조 예측 AI인 AlphaFold2를 손쉽게 배포 및 활용하는 서비스 개발',
+            title: 'Gen:iA Inference Service',
+            subtitle: 'LLM Platform',
+            description: 'GPU/NPU 이기종 인프라에서 LLM을 손쉽게 배포 및 운영할 수 있게 해주는 서비스. 기획, 설계 및 API Gateway, Router, Control Plane 개발',
             icon: '🧬'
           },
           {
@@ -73,12 +73,12 @@ export const translations = {
           },
           {
             name: 'iAcloud',
-            team: '개발팀 / 전임 연구원',
+            team: '연구기획팀 / 전임 연구원',
             duration: '2025.02 — Present'
           }
         ],
         
-        skills: ['AI Driven Development', 'Cloud Architecture', 'Business Strategy', 'Technical Leadership']
+        skills: ['Agent Driven Development', 'Cloud Architecture', 'Business Strategy', 'Technical Leadership']
       }
     },
     
@@ -101,13 +101,13 @@ export const translations = {
       experiences: [
         {
           position: '전임 연구원',
-          team: '개발팀',
+          team: '연구기획팀',
           company: 'iAcloud',
           duration: '2025.02',
           endDate: 'Present',
           details: [
-            'CloudiA Kubernetes Service 설계 및 개발',
-            'CloudiA AlphaFold2 서비스 설계 및 개발'
+            'Cloud:iA Kubernetes Service 설계 및 개발',
+            'Gen:iA Inference Service 설계 및 개발'
           ]
         },
         {
@@ -127,15 +127,15 @@ export const translations = {
       education: [
         {
           school: '42 Seoul',
-          degree: 'Computer Science',
-          field: 'Intensive Programming',
+          degree: 'Alumni',
+          field: 'Programming',
           year: '2021.09',
           endYear: '2023.09'
         },
         {
           school: '중앙대학교',
-          degree: 'Sociology',
-          field: "Bachelor's Degree",
+          degree: '사회학',
+          field: "학사",
           year: '2016.03',
           endYear: '2022.08'
         }
@@ -163,9 +163,9 @@ export const translations = {
       ],
       
       skills: {
-        Technical: ['AI Driven Development', 'Kubernetes', 'Cloud Architecture', 'AI Workload'],
+        Technical: ['Agent Driven Development', 'GPU/NPU Operation', 'Cloud Architecture'],
         Business: ['Strategic Planning', 'Market Research'],
-        Languages: ['Korean (Native)', 'English (Business)']
+        Languages: ['Korean', 'English']
       }
     }
   },
@@ -198,27 +198,27 @@ export const translations = {
       
       section2: {
         left: ['You built', 'a website,', 'are you a developer?'],
-        right: ['Of course.', "I'm creating", 'amazing value', 'faster than anyone', 'All thanks to AI']
+        right: ['Of course.', "I'm working to make ambitious ideas practical,", 'and turn ideas into meaningful change.']
       },
       
       section3: {
-        question: 'What can you do?',
-        answer: ["There's no limit to", "an individual's capabilities", "It's the AI era"]
+        question: 'What are you working on?',
+        answer: ['Connecting Chip, Cloud, Model, and App.', 'So anyone can change the world.']
       },
       
       projects: {
         title: 'Projects',
         items: [
           {
-            title: 'CloudiA Kubernetes',
+            title: 'Cloud:iA Kubernetes',
             subtitle: 'Infrastructure',
-            description: 'Designed architecture and developed agents for Kubernetes service in CloudiA private cloud solution',
-            icon: '☸️'
+            description: 'Designed architecture and developed agents for Kubernetes service in Cloud:iA, private cloud solution',
+            icon: '🐋'
           },
           {
-            title: 'CloudiA AlphaFold',
-            subtitle: 'AI Service',
-            description: "Developed service for easy deployment and utilization of DeepMind's AlphaFold2 protein structure prediction AI",
+            title: 'Gen:iA Inference Service',
+            subtitle: 'LLM Platform',
+            description: "Designed and developed a service that enables easy deployment and operation of LLMs on heterogeneous GPU/NPU infrastructure. Responsible for planning, design, and development of API Gateway, Router, Control Plane",
             icon: '🧬'
           },
           {
@@ -244,12 +244,12 @@ export const translations = {
           },
           {
             name: 'iAcloud',
-            team: 'Development Team / Researcher',
+            team: 'Research Planning Team / Researcher',
             duration: '2025.02 — Present'
           }
         ],
         
-        skills: ['AI Driven Development', 'Cloud Architecture', 'Business Strategy', 'Technical Leadership']
+        skills: ['Agent Driven Development', 'GPU/NPU Operation', 'Cloud Architecture', 'Business Strategy']
       }
     },
     
@@ -272,13 +272,13 @@ export const translations = {
       experiences: [
         {
           position: 'Researcher',
-          team: 'Development Team',
+          team: 'Research Planning Team',
           company: 'iAcloud',
           duration: '2025.02',
           endDate: 'Present',
           details: [
-            'Designed and developed CloudiA Kubernetes Service',
-            'Designed and developed CloudiA AlphaFold2 Service'
+            'Designed and developed Cloud:iA Kubernetes Service',
+            'Designed and developed Gen:iA Inference Service'
           ]
         },
         {
@@ -298,8 +298,8 @@ export const translations = {
       education: [
         {
           school: '42 Seoul',
-          degree: 'Computer Science',
-          field: 'Intensive Programming',
+          degree: 'Alumni',
+          field: 'Programming',
           year: '2021.09',
           endYear: '2023.09'
         },
@@ -334,9 +334,9 @@ export const translations = {
       ],
       
       skills: {
-        Technical: ['AI Driven Development', 'Kubernetes', 'Cloud Architecture', 'AI Workload'],
+        Technical: ['Agent Driven Development', 'GPU/NPU Operation', 'Cloud Architecture'],
         Business: ['Strategic Planning', 'Market Research'],
-        Languages: ['Korean (Native)', 'English (Business)']
+        Languages: ['Korean', 'English']
       }
     }
   }

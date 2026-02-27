@@ -47,6 +47,7 @@
   };
   
   $: cardContents = t($language, 'main.projects.items');
+  $: section3Answers = t($language, 'main.section3.answer');
   
   // Hero texts
   $: titleText = t($language, 'main.heroTitle');
@@ -169,6 +170,8 @@
         class="mt-20 flex flex-col items-center animate-fade-in cursor-pointer hover:scale-110 transition-transform mx-auto"
         style="animation-delay: 1s; opacity: {1 - sectionProgress[0]}; transition: opacity 0.5s, transform 0.2s;"
         on:click={() => scrollToSection(1)}
+        aria-label="Scroll to next section"
+        title="Scroll to next section"
       >
         <div class="w-[1px] h-20 bg-gradient-to-b from-transparent via-primary-black to-transparent opacity-20 animate-pulse"></div>
         <svg
@@ -207,10 +210,8 @@
         >
           <h2 class="text-2xl md:text-4xl font-thin leading-tight text-primary-black">
             <span class="font-light">{t($language, 'main.section2.right.0')}</span><br />
-            {t($language, 'main.section2.right.1')}<br />
-            {t($language, 'main.section2.right.2')}<br />
-            {t($language, 'main.section2.right.3')}<br />
-            <span class="text-primary-gray text-xl">{t($language, 'main.section2.right.4')}</span>
+            <span>{t($language, 'main.section2.right.1')}</span><br />
+            <span>{t($language, 'main.section2.right.2')}</span>
           </h2>
         </div>
       </div>
@@ -234,9 +235,14 @@
           class="text-2xl md:text-4xl font-thin text-primary-black leading-relaxed"
           style="transform: translateY({20 - sectionProgress[2] * 20}vh); transition: transform 0.3s;"
         >
-          {t($language, 'main.section3.answer.0')}<br />
-          <span class="font-light">{t($language, 'main.section3.answer.1')}</span><br />
-          <span class="text-xl md:text-2xl text-primary-gray">{t($language, 'main.section3.answer.2')}</span>
+          {#if $language === 'ko'}
+            <span class="section3-kicker">{section3Answers[0]}</span><br />
+            <span class="section3-main-line section3-primary-line section3-primary-line-nowrap">{section3Answers[1]}</span><br />
+            <span class="section3-main-line">{section3Answers[2]}</span>
+          {:else}
+            <span class="section3-main-line section3-main-line-en-primary">{section3Answers[0]}</span><br />
+            <span class="section3-main-line section3-main-line-en-secondary">{section3Answers[1]}</span>
+          {/if}
         </h2>
       </div>
     </div>
@@ -255,7 +261,7 @@
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         {#each cardContents as { title, subtitle, description, icon }, index}
           <div
-            class="group relative bg-white border border-gray-100 rounded-2xl p-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 cursor-pointer"
+            class="group relative bg-white border border-gray-100 rounded-2xl p-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
             style="transform: translateY({(1 - sectionProgress[3]) * 20}vh) rotateY({(1 - sectionProgress[3]) * (index % 2 === 0 ? -20 : 20)}deg); opacity: {sectionProgress[3]}; transition: transform 0.5s, opacity 0.5s;"
           >
             <!-- Glass overlay on hover -->
@@ -265,7 +271,7 @@
               <div class="text-4xl mb-4">{icon}</div>
               <p class="text-xs uppercase tracking-super-wide text-primary-gray mb-2">{subtitle}</p>
               <h3 class="text-xl font-light text-primary-black mb-4 tracking-wide">{title}</h3>
-              <p class="text-sm text-primary-gray leading-relaxed">{description}</p>
+              <p class="project-description text-sm text-primary-gray leading-relaxed">{description}</p>
             </div>
             
             <!-- Subtle border glow on hover -->
@@ -385,5 +391,47 @@
   .animate-fade-up {
     animation: fadeUp 0.8s ease-out forwards;
     opacity: 0;
+  }
+
+  .section3-primary-line {
+    display: inline-block;
+  }
+
+  .section3-kicker {
+    display: inline-block;
+    font-size: 0.72em;
+    color: var(--color-primary-gray);
+    letter-spacing: 0.01em;
+    margin-bottom: 0.2em;
+  }
+
+  .section3-main-line {
+    display: inline-block;
+    font-weight: 300;
+    letter-spacing: -0.01em;
+  }
+
+  .section3-main-line-en-primary {
+    font-weight: 300;
+    letter-spacing: -0.006em;
+  }
+
+  .section3-main-line-en-secondary {
+    font-weight: 200;
+    letter-spacing: -0.003em;
+    color: var(--color-primary-gray);
+  }
+
+  .project-description {
+    text-wrap: pretty;
+    overflow-wrap: anywhere;
+    word-break: normal;
+    hyphens: auto;
+  }
+
+  @media (min-width: 768px) {
+    .section3-primary-line-nowrap {
+      white-space: nowrap;
+    }
   }
 </style>

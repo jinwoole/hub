@@ -117,7 +117,6 @@
           <!-- 슬라이드 오버 패널 -->
           <div
             class="pointer-events-auto relative w-screen max-w-md"
-            on:click|stopPropagation
             role="dialog"
             tabindex="-1"
             transition:fly={{ x: 300, duration: 300 }}
