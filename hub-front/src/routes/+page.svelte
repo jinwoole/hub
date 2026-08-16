@@ -2,12 +2,11 @@
   import { onMount } from 'svelte';
   import { language } from '$lib/stores/language';
   import { t } from '$lib/translations';
+  import ProjectIndex from '$lib/ProjectIndex.svelte';
   let scrollY = 0;
-  let sectionProgress = [0, 0, 0, 0, 0];
+  let sectionProgress = [0, 0, 0];
   let mouseX = 0;
   let mouseY = 0;
-  let currentSection = 0;
-  let section2El;
   
   // Subtitle typewriter state
   $: subtitleTexts = t($language, 'main.heroSubtitles');
@@ -24,15 +23,10 @@
     scrollY = window.scrollY;
     const windowHeight = window.innerHeight;
     
-    // Calculate current section
-    currentSection = Math.floor(scrollY / windowHeight);
-    
     const sections = [
       { start: 0, end: 0.5 * windowHeight },
       { start: 0.3 * windowHeight, end: 1.3 * windowHeight },
-      { start: 1.1 * windowHeight, end: 2.1 * windowHeight },
-      { start: 1.9 * windowHeight, end: 2.9 * windowHeight },
-      { start: 2.8 * windowHeight, end: 3.8 * windowHeight },
+      { start: 1.1 * windowHeight, end: 2.1 * windowHeight }
     ];
     
     const baseProgress = sections.map(({ start, end }) => {
@@ -46,7 +40,7 @@
     mouseY = e.clientY;
   };
   
-  $: cardContents = t($language, 'main.projects.items');
+  $: projectContent = t($language, 'main.projects');
   $: section3Answers = t($language, 'main.section3.answer');
   
   // Hero texts
@@ -140,7 +134,7 @@
   
   
   <!-- Section 1: Hero with refined animation -->
-  <section class="h-[100vh] relative flex items-center justify-center" bind:this={section2El}>
+  <section class="h-[100vh] relative flex items-center justify-center">
     <div
       class="text-center px-4"
       style="opacity: {1 - sectionProgress[0]}; transform: translateY({-10 + sectionProgress[0] * -20}vh); transition: opacity 0.5s, transform 0.5s;"
@@ -248,39 +242,8 @@
     </div>
   </section>
   
-  <!-- Section 4: Project cards with glass effect -->
-  <section class="h-[100vh] relative flex items-center justify-center">
-    <div
-      class="max-w-6xl mx-auto px-6 lg:px-8"
-      style="opacity: {sectionProgress[3]}; transition: opacity 0.3s;"
-    >
-      <h2 class="text-3xl md:text-4xl font-thin text-primary-black text-center mb-12 tracking-wide">
-        {t($language, 'main.projects.title')}
-      </h2>
-      
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {#each cardContents as { title, subtitle, description, icon }, index}
-          <div
-            class="group relative bg-white border border-gray-100 rounded-2xl p-6 transition-all duration-500 hover:shadow-2xl hover:-translate-y-2"
-            style="transform: translateY({(1 - sectionProgress[3]) * 20}vh) rotateY({(1 - sectionProgress[3]) * (index % 2 === 0 ? -20 : 20)}deg); opacity: {sectionProgress[3]}; transition: transform 0.5s, opacity 0.5s;"
-          >
-            <!-- Glass overlay on hover -->
-            <div class="absolute inset-0 bg-gradient-to-br from-glass-white to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl"></div>
-            
-            <div class="relative z-10">
-              <div class="text-4xl mb-4">{icon}</div>
-              <p class="text-xs uppercase tracking-super-wide text-primary-gray mb-2">{subtitle}</p>
-              <h3 class="text-xl font-light text-primary-black mb-4 tracking-wide">{title}</h3>
-              <p class="project-description text-sm text-primary-gray leading-relaxed">{description}</p>
-            </div>
-            
-            <!-- Subtle border glow on hover -->
-            <div class="absolute inset-0 rounded-2xl border border-accent-blue opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
-          </div>
-        {/each}
-      </div>
-    </div>
-  </section>
+  <!-- Section 4: Project index -->
+  <ProjectIndex content={projectContent} />
   
   <!-- Section 5: Simple resume preview -->
   <section class="py-32">
@@ -292,27 +255,24 @@
         <div class="animate-fade-up">
           <h3 class="text-xs uppercase tracking-super-wide text-primary-gray mb-8">{t($language, 'main.simpleResume.experience')}</h3>
           <div class="space-y-8">
-            <div class="group">
-              <div class="flex items-start gap-4">
-                <div class="w-2 h-2 rounded-full bg-primary-black mt-2 group-hover:scale-150 transition-transform"></div>
-                <div>
-                  <h4 class="font-light text-lg text-primary-black">{t($language, 'main.simpleResume.companies.0.name')}</h4>
-                  <p class="text-sm text-primary-gray mt-1">{t($language, 'main.simpleResume.companies.0.team')}</p>
-                  <p class="text-xs text-primary-gray mt-2 tracking-wide">{t($language, 'main.simpleResume.companies.0.duration')}</p>
+            {#each t($language, 'main.simpleResume.companies') as company}
+              <div class="group">
+                <div class="flex items-start gap-4">
+                  <div class="w-2 h-2 rounded-full bg-primary-black mt-2 group-hover:scale-150 transition-transform"></div>
+                  <div>
+                    <h4 class="font-light text-lg text-primary-black">{company.name}</h4>
+                    <div class="mt-2 space-y-3">
+                      {#each company.roles as role}
+                        <div>
+                          <p class="text-sm text-primary-gray">{role.team}</p>
+                          <p class="text-xs text-primary-gray mt-1 tracking-wide">{role.duration}</p>
+                        </div>
+                      {/each}
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-            
-            <div class="group">
-              <div class="flex items-start gap-4">
-                <div class="w-2 h-2 rounded-full bg-primary-black mt-2 group-hover:scale-150 transition-transform"></div>
-                <div>
-                  <h4 class="font-light text-lg text-primary-black">{t($language, 'main.simpleResume.companies.1.name')}</h4>
-                  <p class="text-sm text-primary-gray mt-1">{t($language, 'main.simpleResume.companies.1.team')}</p>
-                  <p class="text-xs text-primary-gray mt-2 tracking-wide">{t($language, 'main.simpleResume.companies.1.duration')}</p>
-                </div>
-              </div>
-            </div>
+            {/each}
           </div>
         </div>
         
@@ -361,10 +321,6 @@
   :global(::selection) {
     background-color: rgba(0, 102, 255, 0.1);
     color: #0066FF;
-  }
-  
-  main {
-    height: 500vh;
   }
   
   @keyframes fadeIn {
@@ -420,13 +376,6 @@
     font-weight: 200;
     letter-spacing: -0.003em;
     color: var(--color-primary-gray);
-  }
-
-  .project-description {
-    text-wrap: pretty;
-    overflow-wrap: anywhere;
-    word-break: normal;
-    hyphens: auto;
   }
 
   @media (min-width: 768px) {

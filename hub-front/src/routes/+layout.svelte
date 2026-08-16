@@ -34,9 +34,9 @@
 
 <svelte:window on:keydown={handleKeydown} />
 
-<header class="fixed top-0 left-0 right-0 z-40 transition-all duration-300 {isScrolled ? 'bg-glass-white backdrop-blur-md border-b border-glass-border' : 'bg-transparent'}">
-  <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-black to-transparent opacity-10"></div>
-  <nav class="mx-auto flex max-w-7xl items-center justify-between p-4 sm:p-6 lg:px-8" aria-label="Global">
+<header class="site-header fixed top-0 left-0 right-0 z-40 transition-all duration-300 {isScrolled ? 'site-header--glass' : ''}">
+  <div class="absolute top-0 left-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-white to-transparent opacity-70"></div>
+  <nav class="relative z-10 mx-auto flex max-w-7xl items-center justify-between p-4 sm:p-6 lg:px-8" aria-label="Global">
     <div class="flex flex-1">
       <a href="/" class="-m-1.5 p-1.5">
         <span class="sr-only">{contactName}</span>
@@ -46,9 +46,12 @@
       </a>
     </div>
 
-    <!-- 기존 내비게이션 유지 -->
     <div class="flex gap-x-4 sm:gap-x-6 lg:gap-x-12">
-      <!-- Resume/Home 링크 -->
+      <a href="/#projects" class="group relative text-sm sm:text-base font-light tracking-wide leading-6 {$page.url.pathname.startsWith('/projects') ? 'text-accent-blue' : 'text-primary-black hover:text-accent-blue'} transition-colors duration-300">
+        {t($language, 'nav.projects')}
+        <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-blue group-hover:w-full transition-all duration-300"></span>
+      </a>
+
       {#if $page.url.pathname === '/resume'}
         <a href="/" class="group relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300">
           {t($language, 'nav.home')}
@@ -102,7 +105,7 @@
   <div class="fixed inset-0 z-50" aria-labelledby="slide-over-title" role="dialog" aria-modal="true">
     <!-- 배경 오버레이 - 클릭하면 드로어 닫힘 -->
     <div
-      class="fixed inset-0 bg-black bg-opacity-20 backdrop-blur-sm cursor-pointer"
+      class="drawer-overlay fixed inset-0 cursor-pointer"
       on:click={() => isDrawerOpen = false}
       on:keydown={(e) => e.key === 'Escape' && (isDrawerOpen = false)}
       tabindex="0"
@@ -163,3 +166,62 @@
     </div>
   </div>
 {/if}
+
+<style>
+  .site-header {
+    isolation: isolate;
+  }
+
+  .drawer-overlay {
+    background: rgba(15, 23, 42, 0.08);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+  }
+
+  .site-header::before,
+  .site-header::after {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    content: '';
+    opacity: 0;
+    transition: opacity 420ms ease, transform 420ms ease;
+  }
+
+  .site-header::before {
+    transform: translateY(-4px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.24);
+    background: linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(255, 255, 255, 0.06) 44%,
+      rgba(232, 245, 255, 0.1) 72%,
+      rgba(255, 255, 255, 0.14) 100%
+    );
+    box-shadow:
+      0 8px 28px rgba(15, 23, 42, 0.025),
+      inset 0 1px 0 rgba(255, 255, 255, 0.42),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+    -webkit-backdrop-filter: blur(16px) saturate(175%) brightness(1.03);
+    backdrop-filter: blur(16px) saturate(175%) brightness(1.03);
+  }
+
+  .site-header::after {
+    background:
+      radial-gradient(circle at 18% -35%, rgba(255, 255, 255, 0.22), transparent 42%),
+      radial-gradient(circle at 78% 145%, rgba(0, 102, 255, 0.018), transparent 44%);
+  }
+
+  .site-header--glass::before,
+  .site-header--glass::after {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .site-header--glass::before {
+      background: rgba(255, 255, 255, 0.68);
+    }
+  }
+</style>
