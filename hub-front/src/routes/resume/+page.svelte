@@ -2,8 +2,8 @@
 <script>
   import { onMount } from 'svelte';
   import { fade, fly } from 'svelte/transition';
-  import { language } from '$lib/stores/language';
-  import { t } from '$lib/translations';
+  import { language } from '#lib/stores/language.js';
+  import { t } from '#lib/translations.js';
   
   $: profile = {
     name: t($language, 'resume.profile.name'),
@@ -37,13 +37,13 @@
     <!-- Header Section -->
     {#if isVisible}
       <div class="text-center mb-20" in:fade={{ duration: 800 }}>
-        <h1 class="text-5xl md:text-7xl font-thin tracking-wider text-primary-black mb-4">
+        <h1 class="text-5xl md:text-7xl font-light tracking-tight text-primary-black mb-4">
           {profile.name}
         </h1>
-        <p class="text-lg text-primary-gray font-light tracking-wide mb-2">{profile.title}</p>
+        <p class="text-lg text-primary-gray font-normal tracking-wide mb-2">{profile.title}</p>
         <p class="text-sm text-primary-gray tracking-wide">{profile.location}</p>
         
-        <div class="mt-6 flex justify-center gap-8">
+        <div class="mt-6 flex flex-wrap justify-center gap-4">
           <a 
             href="mailto:{profile.email}" 
             class="group text-sm text-primary-gray hover:text-accent-blue transition-colors duration-300 flex items-center gap-2"
@@ -100,7 +100,7 @@
               
               <!-- Content -->
               <div class="pl-12 flex-1">
-                <h3 class="text-xl font-light text-primary-black mb-1 tracking-wide">
+                <h3 class="text-xl font-normal text-primary-black mb-1 tracking-normal">
                   {experience.company}
                   {#if experience.current}
                     <span class="ml-2 text-xs uppercase tracking-wider text-accent-blue">{t($language, 'resume.sections.current')}</span>
@@ -149,7 +149,7 @@
               
               <!-- Content -->
               <div class="pl-12 flex-1">
-                <h3 class="text-xl font-light text-primary-black mb-1 tracking-wide">{edu.school}</h3>
+                <h3 class="text-xl font-normal text-primary-black mb-1 tracking-normal">{edu.school}</h3>
                 <p class="text-sm text-primary-gray">{edu.degree} · {edu.field}</p>
               </div>
             </div>
@@ -170,7 +170,7 @@
               in:fade={{ duration: 600, delay: 700 + i * 100 }}
             >
               <div class="text-2xl mb-3">{cert.badge}</div>
-              <h3 class="text-lg font-light text-primary-black mb-1">{cert.title}</h3>
+              <h3 class="text-lg font-normal text-primary-black mb-1">{cert.title}</h3>
               <p class="text-sm text-primary-gray">{cert.institution}</p>
               <p class="text-xs text-primary-gray mt-2 tracking-wide">{cert.year}</p>
             </div>
@@ -192,7 +192,7 @@
                 {#each items as skill}
                   <div class="group flex items-center gap-3">
                     <div class="w-1 h-1 rounded-full bg-primary-gray group-hover:bg-accent-blue transition-colors"></div>
-                    <span class="text-sm text-primary-black font-light">{skill}</span>
+                    <span class="text-sm text-primary-black font-normal">{skill}</span>
                   </div>
                 {/each}
               </div>
@@ -208,7 +208,6 @@
 </section>
 
 <style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
   
   :global(::selection) {
     background-color: rgba(0, 102, 255, 0.1);

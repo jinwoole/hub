@@ -2,9 +2,9 @@
   export let content;
 </script>
 
-<section id="projects" class="relative flex min-h-[100vh] items-center py-24" data-testid="projects-section">
+<section id="projects" class="relative flex scroll-mt-12 items-center py-24" data-testid="projects-section">
   <div class="mx-auto w-full max-w-4xl px-6 lg:px-8">
-    <h2 class="mb-10 text-center text-3xl font-thin tracking-wide text-primary-black md:mb-12 md:text-4xl">
+    <h2 class="mb-10 text-center text-3xl font-light tracking-tight text-primary-black md:mb-12 md:text-4xl">
       {content.title}
     </h2>
 
@@ -18,7 +18,7 @@
           <h3 class="project-name text-2xl font-light text-primary-black transition-colors duration-300 group-hover:text-accent-blue md:text-3xl">
             {project.title}
           </h3>
-          <p class="project-description max-w-xl text-sm font-light leading-7 text-primary-gray md:text-base">
+          <p class="project-description max-w-xl text-sm font-normal leading-7 text-primary-gray md:text-base">
             {project.teaser}
           </p>
           <span class="project-arrow text-xl font-light text-primary-gray transition-all duration-300 group-hover:translate-x-1 group-hover:text-accent-blue" aria-hidden="true">
@@ -38,6 +38,7 @@
 
   .project-description {
     letter-spacing: -0.015em;
+    word-break: keep-all;
     text-wrap: pretty;
   }
 

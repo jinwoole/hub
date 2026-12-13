@@ -3,16 +3,17 @@
   import "../app.css";
   import { fade, fly } from 'svelte/transition';
   import { onMount } from 'svelte';
-  import { page } from '$app/stores';
-  import { language } from '$lib/stores/language';
-  import { t } from '$lib/translations';
+  import { page } from '$app/state';
+  import { language } from '#lib/stores/language.js';
+  import { t } from '#lib/translations.js';
   
-  let isDrawerOpen = false;
+  let { children } = $props();
+  let isDrawerOpen = $state(false);
   let scrollY = 0;
-  let isScrolled = false;
+  let isScrolled = $state(false);
   
-  $: contactName = t($language, 'contact.name');
-  $: contactEmail = t($language, 'contact.email');
+  const contactName = $derived(t($language, 'contact.name'));
+  const contactEmail = $derived(t($language, 'contact.email'));
   const contactLinkedIn = "www.linkedin.com/in/jinwoo-lee-profile";
   
   onMount(() => {
@@ -32,7 +33,7 @@
   };
 </script>
 
-<svelte:window on:keydown={handleKeydown} />
+<svelte:window onkeydown={handleKeydown} />
 
 <header class="site-header fixed top-0 left-0 right-0 z-40 transition-all duration-300 {isScrolled ? 'site-header--glass' : ''}">
   <div class="absolute top-0 left-0 z-10 h-px w-full bg-gradient-to-r from-transparent via-white to-transparent opacity-70"></div>
@@ -47,18 +48,18 @@
     </div>
 
     <div class="flex gap-x-4 sm:gap-x-6 lg:gap-x-12">
-      <a href="/#projects" class="group relative text-sm sm:text-base font-light tracking-wide leading-6 {$page.url.pathname.startsWith('/projects') ? 'text-accent-blue' : 'text-primary-black hover:text-accent-blue'} transition-colors duration-300">
+      <a href="/#projects" class="group relative text-sm sm:text-base font-normal tracking-normal leading-6 {page.url.pathname.startsWith('/projects') ? 'text-accent-blue' : 'text-primary-black hover:text-accent-blue'} transition-colors duration-300">
         {t($language, 'nav.projects')}
         <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-blue group-hover:w-full transition-all duration-300"></span>
       </a>
 
-      {#if $page.url.pathname === '/resume'}
-        <a href="/" class="group relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300">
+      {#if page.url.pathname === '/resume'}
+        <a href="/" class="group relative text-sm sm:text-base font-normal tracking-normal leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300">
           {t($language, 'nav.home')}
           <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-blue group-hover:w-full transition-all duration-300"></span>
         </a>
       {:else}
-        <a href="/resume" class="group relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300">
+        <a href="/resume" class="group relative text-sm sm:text-base font-normal tracking-normal leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300">
           {t($language, 'nav.resume')}
           <span class="absolute bottom-0 left-0 w-0 h-[1px] bg-accent-blue group-hover:w-full transition-all duration-300"></span>
         </a>
@@ -70,13 +71,13 @@
       <!-- Language Toggle -->
       <button
         type="button"
-        on:click={() => language.toggleLanguage()}
-        class="relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300 underline underline-offset-4 decoration-1"
+        onclick={() => language.toggleLanguage()}
+        class="relative text-sm sm:text-base font-normal tracking-normal leading-6 text-primary-black hover:text-accent-blue transition-colors duration-300 underline underline-offset-4 decoration-1"
       >
         {$language === 'ko' ? 'EN' : 'KR'}
       </button>
       
-      <button type="button" on:click={() => isDrawerOpen = true} class="group relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-all duration-300">
+      <button type="button" onclick={() => isDrawerOpen = true} class="group relative text-sm sm:text-base font-normal tracking-normal leading-6 text-primary-black hover:text-accent-blue transition-all duration-300">
         <span class="flex items-center gap-1">
           {t($language, 'nav.contact')}
           <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -87,12 +88,12 @@
 </header>
 
 <main class="pt-20">
-  <slot />
+  {@render children()}
 </main>
 
 <!-- 하단의 추가 Contact 버튼 (오른쪽 정렬) -->
 <div class="flex justify-end mt-16 mr-4 sm:mr-6 lg:mr-8 mb-16">
-  <button type="button" on:click={() => isDrawerOpen = true} class="group relative text-sm sm:text-base font-light tracking-wide leading-6 text-primary-black hover:text-accent-blue transition-all duration-300">
+  <button type="button" onclick={() => isDrawerOpen = true} class="group relative text-sm sm:text-base font-normal tracking-normal leading-6 text-primary-black hover:text-accent-blue transition-all duration-300">
     <span class="flex items-center gap-1">
       {t($language, 'nav.contact')}
       <span aria-hidden="true" class="transform group-hover:translate-x-1 transition-transform duration-300">→</span>
@@ -106,8 +107,8 @@
     <!-- 배경 오버레이 - 클릭하면 드로어 닫힘 -->
     <div
       class="drawer-overlay fixed inset-0 cursor-pointer"
-      on:click={() => isDrawerOpen = false}
-      on:keydown={(e) => e.key === 'Escape' && (isDrawerOpen = false)}
+      onclick={() => isDrawerOpen = false}
+      onkeydown={(e) => e.key === 'Escape' && (isDrawerOpen = false)}
       tabindex="0"
       role="button"
       aria-label="Close drawer"
@@ -126,7 +127,7 @@
           >
             <!-- 닫기 버튼 -->
             <div class="absolute left-0 top-0 -ml-8 flex pr-2 pt-4 sm:-ml-10 sm:pr-4">
-              <button type="button" on:click={() => isDrawerOpen = false} class="relative rounded-md text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
+              <button type="button" onclick={() => isDrawerOpen = false} class="relative rounded-md text-gray-300 hover:text-white focus:outline-none focus:ring-2 focus:ring-white">
                 <span class="absolute -inset-2.5"></span>
                 <span class="sr-only">Close panel</span>
                 <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true" data-slot="icon">
@@ -168,6 +169,15 @@
 {/if}
 
 <style>
+  @media (max-width: 480px) {
+    nav { gap: 10px; }
+    nav > div { gap: 10px; }
+    nav > div:last-child { flex: none; }
+    nav a, nav button { font-size: 13px; }
+    nav a div { font-size: 16px; white-space: nowrap; }
+    nav button span span { display: none; }
+  }
+
   .site-header {
     isolation: isolate;
   }

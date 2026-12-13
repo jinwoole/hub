@@ -10,13 +10,13 @@
 <article class="bg-white">
   <section>
     <div class="mx-auto w-full max-w-4xl px-6 pb-12 pt-20 md:pb-14 md:pt-24 lg:px-8">
-      <h1 class="project-title max-w-4xl text-4xl font-thin text-primary-black md:text-5xl">
+      <h1 class="project-title max-w-4xl text-4xl font-light text-primary-black md:text-5xl">
         {project.title}
       </h1>
-      <p class="project-copy mt-6 max-w-2xl text-base font-light leading-8 text-primary-gray md:text-lg">
+      <p class="project-copy mt-6 max-w-2xl text-base font-normal leading-8 text-primary-gray md:text-lg">
         {project.summary}
       </p>
-      <p class="project-copy mt-6 max-w-2xl border-l border-accent-blue/70 pl-4 text-sm font-light leading-7 text-primary-gray">
+      <p class="project-copy mt-6 max-w-2xl border-l border-accent-blue/70 pl-4 text-sm font-normal leading-7 text-primary-gray">
         {project.role}
       </p>
     </div>
@@ -57,7 +57,7 @@
       <p class="project-copy">{project.outcome}</p>
     </div>
 
-    <a href="/#projects" class="group mt-12 inline-flex items-center gap-3 text-sm font-light text-primary-gray transition-colors hover:text-accent-blue">
+    <a href="/#projects" class="group mt-12 inline-flex items-center gap-3 text-sm font-normal text-primary-gray transition-colors hover:text-accent-blue">
       <span class="transition-transform duration-300 group-hover:-translate-x-1" aria-hidden="true">←</span>
       <span>{content.back}</span>
     </a>
@@ -72,10 +72,12 @@
   }
 
   .project-copy {
-    font-size: 0.95rem;
-    font-weight: 300;
-    line-height: 1.9;
-    letter-spacing: -0.018em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.8;
+    letter-spacing: -0.01em;
     color: var(--color-primary-gray);
     text-wrap: pretty;
   }

@@ -33,7 +33,7 @@ export const translations = {
       
       section3: {
         question: '무엇을 하고 있나요?',
-        answer: ['누구나 세상을 바꿀 수 있도록', '칩, 클라우드, 모델, 어플리케이션을 잇는', '토대를 구축하고 있어요']
+        answer: ['누구나 세상을 바꿀 수 있도록', '칩, 클라우드, 모델, 비즈니스를 잇는', '토대를 구축하고 있어요']
       },
       
       projects: {
@@ -42,6 +42,8 @@ export const translations = {
         back: 'Projects로 돌아가기',
         labels: {
           problem: '문제',
+          workflow: '작업 흐름',
+          example: '활용 예시',
           architecture: '구조',
           scope: '담당 범위',
           outcome: '결과'
@@ -51,8 +53,9 @@ export const translations = {
             slug: 'genia',
             number: '01',
             title: 'Gen:iA',
-            teaser: '모델 추론부터 기업 데이터 기반 AI 에이전트까지 잇는 AI 서비스 라인업',
-            summary: 'Gen:iA는 모델 추론 인프라와 기업 데이터 기반 대화형 에이전트로 구성된 AI 서비스 라인업입니다.',
+            teaser: '프라이빗 클라우드의 연산 능력을 모두의 업무에 연결하는 AI 플랫폼',
+            slogan: '모두에게 무한한 토큰을, 모든 토큰에 더 큰 가치를.',
+            summary: '프라이빗 클라우드의 잠재력을 극대화하는 AI 플랫폼.\n누구나 제약 없이 AI를 활용할 수 있는 환경의 실현과\n풍부한 지능이 실질적인 비즈니스 가치로 이어지는 생태계 구축.',
             products: [
               {
                 title: 'Gen:iA',
@@ -71,9 +74,9 @@ export const translations = {
               {
                 title: 'Gen:iA Chat',
                 type: 'Conversational AI Agent',
-                summary: '기업이 보유한 데이터를 LLM과 연결해, 사용자가 대화를 통해 조직의 지식과 업무 맥락을 활용할 수 있게 하는 AI 에이전트 서비스입니다.',
+                summary: '웹에서 사내 자료를 바탕으로 질문하고, 앞선 대화의 맥락을 이어가며 문서를 요약하거나 초안을 다듬는 대화형 AI입니다.',
                 role: '프로젝트 총괄 · 제품 방향 설정 · 아키텍처 및 개발 리딩',
-                problem: '기업의 데이터와 LLM을 연결하고, 사용자가 대화만으로 필요한 정보와 기능을 활용할 수 있는 서비스 경험이 필요했습니다.',
+                problem: '여러 문서에서 필요한 내용을 찾아 보고서를 작성할 때, 질문을 바꿀 때마다 업무 배경과 참고 자료를 다시 설명해야 했습니다.',
                 scope: [
                   '기업 데이터와 LLM을 연결하는 제품 방향 및 요구사항 정의',
                   '서비스 아키텍처와 핵심 기술 의사결정 리딩',
@@ -81,6 +84,20 @@ export const translations = {
                 ],
                 outcome: '제품 방향과 기술 구조, 개발 우선순위를 정렬해 기업 데이터를 대화형 AI 에이전트로 활용할 수 있는 서비스 기반을 마련했습니다.',
                 flow: ['Enterprise Data', 'LLM', 'AI Agent']
+              },
+              {
+                title: 'Gen:iA Code',
+                type: 'Coding Agent',
+                summary: '저장소의 코드와 프로젝트 구조를 파악하고, 요청에 따라 관련 파일을 수정한 뒤 테스트를 실행하는 코딩 에이전트입니다.',
+                workflow: ['작업 요청', '코드 분석', '코드 수정', '테스트'],
+                example: '버그 수정을 요청하면 관련 코드를 찾아 수정하고, 개발자가 변경 내역과 함께 검토할 수 있도록 테스트 결과와 추가 확인이 필요한 부분을 정리합니다.'
+              },
+              {
+                title: 'Gen:iA RED',
+                type: 'Penetration Testing Agent',
+                summary: '사전에 승인된 범위에서 모의침투를 수행하고, 보안팀이 발견 사항을 검토해 조치 순서를 정하도록 돕는 에이전트입니다.',
+                workflow: ['범위 승인', '모의침투', '결과 검토', '개선 권고'],
+                example: '보안팀은 점검 결과에서 각 항목의 근거와 영향을 확인하고, 수정 후 다시 확인할 사항을 정리할 수 있습니다.'
               }
             ]
           },
@@ -275,7 +292,7 @@ export const translations = {
       
       section3: {
         question: 'What are you working on?',
-        answer: ['Connecting Chip, Cloud, Model, and App.', 'So anyone can change the world.']
+        answer: ['Connecting Chip, Cloud, Model, and Business.', 'So anyone can change the world.']
       },
       
       projects: {
@@ -284,6 +301,8 @@ export const translations = {
         back: 'Back to Projects',
         labels: {
           problem: 'Problem',
+          workflow: 'Workflow',
+          example: 'Example',
           architecture: 'Architecture',
           scope: 'Responsibilities',
           outcome: 'Outcome'
@@ -293,8 +312,9 @@ export const translations = {
             slug: 'genia',
             number: '01',
             title: 'Gen:iA',
-            teaser: 'An AI service lineup spanning model inference and enterprise data-powered AI agents',
-            summary: 'Gen:iA is an AI service lineup comprising model inference infrastructure and conversational agents grounded in enterprise data.',
+            teaser: 'An AI platform that puts private cloud computing power to work for everyone',
+            slogan: 'Unlimited tokens for everyone. More value from every token.',
+            summary: 'An AI platform that unlocks the full potential of private clouds.\nOur goal is to give everyone unrestricted access to AI and build an ecosystem where abundant intelligence translates into real business value.',
             products: [
               {
                 title: 'Gen:iA',
@@ -313,9 +333,9 @@ export const translations = {
               {
                 title: 'Gen:iA Chat',
                 type: 'Conversational AI Agent',
-                summary: 'A conversational AI agent service that connects enterprise data to LLMs so people can use organizational knowledge and business context through dialogue.',
+                summary: 'A web-based AI assistant for asking questions about company knowledge, summarizing documents, and refining drafts through follow-up conversations.',
                 role: 'Project Leadership · Product Direction · Architecture and Engineering Leadership',
-                problem: 'Enterprise data had to be connected to LLMs through a service experience that lets people access relevant information and capabilities through conversation.',
+                problem: 'When drafting a report from multiple sources, people had to repeat the background and identify the same reference materials with each follow-up question.',
                 scope: [
                   'Defined product direction and requirements for connecting enterprise data to LLMs',
                   'Led service architecture and key technical decisions',
@@ -323,6 +343,20 @@ export const translations = {
                 ],
                 outcome: 'Aligned product direction, technical architecture, and development priorities to establish the foundation for an enterprise conversational AI agent service.',
                 flow: ['Enterprise Data', 'LLM', 'AI Agent']
+              },
+              {
+                title: 'Gen:iA Code',
+                type: 'Coding Agent',
+                summary: 'A coding agent that reads a repository, edits the relevant files, and runs tests so developers can review the changes alongside the results.',
+                workflow: ['Task', 'Repository context', 'Code changes', 'Tests'],
+                example: 'Ask the agent to fix a bug. It traces the relevant code, makes the change, and reports which tests passed and what still needs review.'
+              },
+              {
+                title: 'Gen:iA RED',
+                type: 'Penetration Testing Agent',
+                summary: 'An agent for authorized penetration tests that helps security teams organize findings and prioritize remediation within an agreed scope.',
+                workflow: ['Approved scope', 'Assessment', 'Findings', 'Remediation'],
+                example: 'After an assessment, the team can review the evidence and impact of each finding and identify what to verify after a fix.'
               }
             ]
           },
